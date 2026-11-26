@@ -13,7 +13,6 @@ import {
 	transformPistonLibrary,
 } from "#common/transformation/pistonMeta.ts";
 import { defineGoal, type VersionOutput } from "#index.ts";
-import { moduleLogger } from "#logger.ts";
 import forgeLoaderVersions, {
 	type ForgeVersion,
 	type LegacyForgeVersion,
@@ -26,15 +25,13 @@ import type {
 	PistonVersion,
 } from "#schemas/pistonMeta/pistonVersion.ts";
 
-const logger = moduleLogger();
-
 export default defineGoal({
 	id: "net.minecraftforge",
 	name: "Forge",
 	// FIXME: we should NOT depend on gameVersions, but we need to for the current format
 	// We should support Mojang's new (not really) argument format in the launcher
 	deps: [forgeLoaderVersions, gameVersions],
-	generate([versions, mcVersions]) {
+	generate(logger, [versions, mcVersions]) {
 		const mcVersionsById = new Map(mcVersions.map((ver) => [ver.id, ver]));
 
 		return versions.flatMap((version): VersionOutput | [] => {

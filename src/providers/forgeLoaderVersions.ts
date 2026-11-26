@@ -47,8 +47,8 @@ export type ForgeVersion = ModernForgeVersion | LegacyForgeVersion;
 export default defineProvider({
 	id: "forge-loader-versions",
 
-	async provide(http): Promise<ForgeVersion[]> {
-		return provide(http, "net.minecraftforge", "forge");
+	async provide(_logger, cache): Promise<ForgeVersion[]> {
+		return provide(cache, "net.minecraftforge", "forge");
 	},
 });
 
