@@ -28,6 +28,7 @@
 	"dependencies": {
 		"@zip.js/zip.js": "^2.8.11",
 		"commander": "^14.0.2",
+		"discord-api-types": "^0.38.63",
 		"es-toolkit": "^1.42.0",
 		"pino": "^10.1.0",
 		"pino-pretty": "^13.1.3",
