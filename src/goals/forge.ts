@@ -63,14 +63,19 @@ function getGameVersion(version: ForgeVersion): string {
 	if (version.legacy) {
 		if (version.mavenGameVersion === "1.3.2") {
 			// NOTE: refer to changelog for 4.0.0.188
-            const buildNumber = parseInt(version.bareVersion.split(".").at(-1), 10);
-            if (isNaN(buildNumber)) {
-                throw new Error("Could not parse Forge version " + version.bareVersion);
-            }
-            if (buildNumber <= 187) {
-                return "1.3.1";
-            }
-        }
+			const buildNumber = parseInt(
+				version.bareVersion.split(".").at(-1)!,
+				10,
+			);
+			if (isNaN(buildNumber)) {
+				throw new Error(
+					"Could not parse Forge version " + version.bareVersion,
+				);
+			}
+			if (buildNumber <= 187) {
+				return "1.3.1";
+			}
+		}
 		if (version.mavenGameVersion === "1.4.0") {
 			// NOTE: this is a unique case...
 			return "1.4";
